@@ -4,8 +4,8 @@ services:
     container_name: react-admin-mysql
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: zyj90817
-      MYSQL_DATABASE: react_admin
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?Set MYSQL_ROOT_PASSWORD in your local .env file}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-react_admin}
     ports:
       - "3306:3306"
     volumes:
